@@ -34,7 +34,7 @@ I'm a software development engineer and Marine Corps veteran. My background span
 
 [**Open the full-size animated diagram ↗**](https://oshayjackson.github.io/readme-assets/freqlab-architecture.svg)
 
-Cyan paths show decoded audio. Purple paths carry frequency statistics. The direct playback branch does not modify the audio, and the separate metering branch is silent. The entire signal path stays inside the device. Diagram design inspired by [AWS reference architecture diagrams](https://docs.aws.amazon.com/reference-architecture-diagrams/) and [ByteByteGo system design](https://bytebytego.com/courses/system-design-interview/a-framework-for-system-design-interviews); FreqLab does not use AWS services.
+Cyan paths show decoded audio. Purple paths carry frequency statistics. The direct playback branch does not modify the audio, and the separate metering branch is silent. The entire signal path stays inside the device.
 
 ## Deployment architecture · animated flow
 
