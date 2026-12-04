@@ -18,7 +18,7 @@ I'm a software development engineer and Marine Corps veteran. My background span
   <img src="readme-assets/freqlab.svg" alt="FreqLab: open the interactive ten-band audio spectrum analyzer" width="100%" />
 </a>
 
-**FreqLab** is a browser-local audio spectrum analyzer. Open an audio or video recording, play it, and see the ten-band spectrum move in real time. Track current levels, peaks, minimums, and energy averages. Export your results to CSV. No installation, server upload, or AI required.
+**FreqLab** is a browser-local audio spectrum analyzer. Open an audio or video recording, play it, and choose the default ten-band or alternate eight-band reference layout, and see the spectrum move in real time. Track current levels, peaks, minimums, and energy averages. Export your results to CSV. No installation, server upload, or AI required.
 
 | 01 · Load | 02 · Analyze | 03 · Review |
 | :--- | :--- | :--- |
