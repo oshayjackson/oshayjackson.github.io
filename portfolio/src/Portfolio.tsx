@@ -47,6 +47,26 @@ function FeaturedProject() {
   </section>;
 }
 
+function Architecture() {
+  return <section className="architecture" aria-labelledby="architecture-heading">
+    <span className="label">02 / SYSTEM DESIGN</span>
+    <h2 id="architecture-heading">How FreqLab works</h2>
+    <p>Follow the audio signal through the browser, from your recording to the live frequency reference. Animated paths indicate the direction of signal and measurement data.</p>
+    <a className="diagram-link" href="./readme-assets/freqlab-architecture.svg" aria-label="Open full-size animated FreqLab architecture diagram"><img src="./readme-assets/freqlab-architecture.svg" alt="Local recording enters the media element, splits into unmodified playback and stereo band-pass metering, then flows to session statistics, React Canvas, and optional CSV export." loading="lazy" /></a>
+    <p className="diagram-note"><a href="./readme-assets/freqlab-architecture.svg">Open full-size diagram ↗</a> · Everything stays on the device.</p>
+  </section>;
+}
+
+function DeploymentArchitecture() {
+  return <section className="architecture" aria-labelledby="delivery-heading">
+    <span className="label">03 / DELIVERY ARCHITECTURE</span>
+    <h2 id="delivery-heading">How this portfolio is hosted</h2>
+    <p>Two React projects build independently and publish static assets to a single GitHub Pages site. Follow the animated paths from source to your browser.</p>
+    <a className="diagram-link" href="./readme-assets/github-pages-architecture.svg" aria-label="Open full-size deployment architecture diagram"><img src="./readme-assets/github-pages-architecture.svg" alt="React source repositories build with Vite, tested assets are copied into the public GitHub Pages repo, and GitHub Pages delivers the static portfolio and FreqLab to the visitor." loading="lazy" /></a>
+    <p className="diagram-note"><a href="./readme-assets/github-pages-architecture.svg">Open full-size diagram ↗</a> · No backend needed.</p>
+  </section>;
+}
+
 export function Portfolio() {
-  return <><Navigation/><main><Hero/><FeaturedProject/></main><footer>Oshay Jackson · Projects and experiments</footer></>;
+  return <><Navigation/><main><Hero/><FeaturedProject/><Architecture/><DeploymentArchitecture/></main><footer>Oshay Jackson · Projects and experiments</footer></>;
 }

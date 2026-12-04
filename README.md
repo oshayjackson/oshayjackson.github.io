@@ -26,6 +26,24 @@ I'm a software development engineer and Marine Corps veteran. My background span
 
 [**Try FreqLab now →**](https://oshayjackson.github.io/freqlab/)
 
+## System design · animated flow
+
+<a href="https://oshayjackson.github.io/readme-assets/freqlab-architecture.svg">
+  <img src="readme-assets/freqlab-architecture.svg" alt="FreqLab architecture: local recording, browser media element, unmodified audio output, stereo band filters, RMS measurement, session statistics, React visualization and CSV export" width="100%" />
+</a>
+
+[**Open the full-size animated diagram ↗**](https://oshayjackson.github.io/readme-assets/freqlab-architecture.svg)
+
+Cyan paths show decoded audio. Purple paths carry frequency statistics. The direct playback branch does not modify the audio, and the separate metering branch is silent. The entire signal path stays inside the device. Diagram design inspired by [AWS reference architecture diagrams](https://docs.aws.amazon.com/reference-architecture-diagrams/) and [ByteByteGo system design](https://bytebytego.com/courses/system-design-interview/a-framework-for-system-design-interviews); FreqLab does not use AWS services.
+
+## Deployment architecture · animated flow
+
+<a href="https://oshayjackson.github.io/readme-assets/github-pages-architecture.svg"><img src="readme-assets/github-pages-architecture.svg" alt="Two React projects build with Vite, are copied to the public repository and delivered through GitHub Pages to the browser" width="100%" /></a>
+
+[**Open the full-size deployment diagram ↗**](https://oshayjackson.github.io/readme-assets/github-pages-architecture.svg)
+
+The two projects build separately, then their static assets are copied into this repository. GitHub Pages publishes the portfolio at `/` and FreqLab at `/freqlab/`; no backend is required.
+
 ## Built with
 
 | **React** | **TypeScript** | **Vite** | **Web Audio API** | **Canvas** |
