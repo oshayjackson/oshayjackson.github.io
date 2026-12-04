@@ -35,10 +35,10 @@ function FeaturedProject() {
     <span className="label" id="projects">01 / FEATURED PROJECT</span>
     <article className="card">
       <div className="copy">
-        <span className="label">AUDIO TOOL · v0.1</span>
+        <span className="label">AUDIO TOOL · LIVE DEMO</span>
         <h2>FreqLab</h2>
         <p>See the sound in your recordings. Analyze ten frequency bands, track peaks, and export session statistics directly from your browser.</p>
-        <div className="tags">{['TypeScript','Web Audio','Local processing'].map(tag => <span key={tag}>{tag}</span>)}</div>
+        <div className="tags">{['React','TypeScript','Web Audio','Local processing'].map(tag => <span key={tag}>{tag}</span>)}</div>
         <a className="button" href="./freqlab/">Open FreqLab <span aria-hidden="true">↗</span></a>
         <p><small>No installation. Your clips stay on your device.</small></p>
       </div>
