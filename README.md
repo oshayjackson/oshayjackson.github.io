@@ -1,5 +1,66 @@
-# Oshay Jackson — GitHub Pages
+<div align="center">
+  <img src="readme-assets/banner.svg" alt="Oshay Jackson — Engineering, Operations, Leadership" width="100%" />
+  <br /><br />
+  <a href="https://oshayjackson.github.io/"><strong>Explore my portfolio ↗</strong></a> &nbsp;·&nbsp;
+  <a href="https://oshayjackson.github.io/freqlab/"><strong>Launch FreqLab ↗</strong></a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/oshayjackson">LinkedIn</a>
+</div>
 
-The [portfolio](https://oshayjackson.github.io/) and [FreqLab](https://oshayjackson.github.io/freqlab/) run on React and TypeScript. Portfolio source is in `portfolio/`; production assets are published at the repository root. The FreqLab development repository is separate, and its browser-ready build lives in `freqlab/`.
+---
 
-Build the portfolio: `cd portfolio && npm ci && npm run typecheck && npm run build`. Publish its tested `dist/` output at the root, preserving `freqlab/`. Build FreqLab from its own repository using its README; publish the tested output under `freqlab/`.
+## A little about me
+
+I'm a software development engineer and Marine Corps veteran. My background spans aviation program management, cross-functional leadership, continuous improvement, and software development. I enjoy building useful tools, simplifying complex systems, and improving how people and processes work together.
+
+## Featured project
+
+<a href="https://oshayjackson.github.io/freqlab/">
+  <img src="readme-assets/freqlab.svg" alt="FreqLab: open the interactive ten-band audio spectrum analyzer" width="100%" />
+</a>
+
+**FreqLab** is a browser-local audio spectrum analyzer. Open an audio or video recording, play it, and see the ten-band spectrum move in real time. Track current levels, peaks, minimums, and energy averages. Export your results to CSV. No installation, server upload, or AI required.
+
+| 01 · Load | 02 · Analyze | 03 · Review |
+| :--- | :--- | :--- |
+| Choose an audio or video clip | Watch the live spectrum and peak hold | Compare band statistics or export CSV |
+
+[**Try FreqLab now →**](https://oshayjackson.github.io/freqlab/)
+
+## Built with
+
+| **React** | **TypeScript** | **Vite** | **Web Audio API** | **Canvas** |
+| :---: | :---: | :---: | :---: | :---: |
+| UI & components | Typed application logic | Static build | Audio measurement | Live visualization |
+
+## Repository structure
+
+```text
+oshayjackson.github.io/
+├── portfolio/       React + TypeScript portfolio source
+├── freqlab/         Published analyzer build
+├── assets/          Published portfolio assets
+├── readme-assets/   Custom README graphics
+└── index.html       Portfolio entry point
+```
+
+The FreqLab development repository is maintained separately. This repository hosts the deployable static builds on GitHub Pages.
+
+<details>
+<summary><strong>Run the portfolio locally</strong></summary>
+
+```sh
+cd portfolio
+npm ci
+npm run dev
+```
+
+Before publishing, run `npm run typecheck` and `npm run build`. Copy the tested `dist/` contents to the repository root, preserving `freqlab/` and `readme-assets/`.
+
+</details>
+
+---
+
+<div align="center">
+  <sub>Designed around simplicity, curiosity, and continuous improvement.</sub><br />
+  <strong>OJ.</strong>
+</div>
