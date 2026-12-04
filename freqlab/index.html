@@ -1,42 +1,15 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FreqLab — a local, private ten-band audio spectrum analyzer.">
-  <meta name="theme-color" content="#0d101b">
-  <title>FreqLab | Audio Spectrum Analyzer</title>
-  <link rel="stylesheet" href="./src/style.css">
-</head>
-<body>
-<header class="topbar">
-  <a class="brand" href="./" aria-label="FreqLab home"><span class="logo" aria-hidden="true"><svg width="33" height="33" viewBox="0 0 33 33" fill="none"><path d="M3 18h5l3-9 5 16 5-20 4 13h5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Freq<span class="brand-accent">Lab</span></span></a>
-  <div class="top-meta"><span class="local-dot"></span> Local processing <span class="version">v0.1</span></div>
-</header>
-<main>
-  <section class="intro"><div><div class="eyebrow">SPECTRUM LAB / 01</div><h1>See your sound.</h1><p>Open a recording and watch its frequency levels move. Peaks hold their highest value as you listen.</p></div><div class="actions"><button id="browse" class="button primary" type="button">Open clip <span aria-hidden="true">+</span></button><input id="file" type="file" accept="audio/*,video/*,.mp4,.wav,.m4a,.webm,.mp3,.mov,.ogg" hidden><button class="button secondary" id="demo">Try demo</button></div></section>
-  <div id="error" class="notice error" role="alert" hidden></div>
-  <div class="dashboard">
-    <section class="panel player" aria-labelledby="media-heading">
-      <div class="panel-head"><div><p class="eyebrow">SOURCE</p><h2 id="media-heading">Playback</h2></div><span id="filename" class="badge">No file</span></div>
-      <div class="media-box" id="media-box"><video id="media" playsinline preload="metadata" controls aria-label="Local clip player"></video><div id="placeholder" class="placeholder"><div class="speaker" aria-hidden="true">◉</div><strong>Drop a clip here</strong><span>or choose Open clip above</span></div></div>
-      <p class="muted small" id="file-note">Use a supported audio or video recording. Your file stays on this device.</p>
-      <button id="play" class="button primary full" disabled>Play &amp; analyze</button>
-      <div class="session-data"><div><span>SESSION</span><strong id="state" aria-live="polite">Waiting</strong></div><div><span>SAMPLES</span><strong id="frames">0</strong></div><div><span>PEAK BAND</span><strong id="topband">—</strong></div></div>
-    </section>
-    <section class="panel graph" aria-labelledby="graph-heading">
-      <div class="panel-head"><div><p class="eyebrow">LIVE ANALYSIS</p><h2 id="graph-heading">Frequency spectrum</h2></div><span class="badge cyan">10-BAND</span></div>
-      <div class="legend"><span><i class="line-key"></i> Current level</span><span><i class="peak-key"></i> Session peak</span><button id="reset" class="subtle" disabled>Reset statistics</button></div>
-      <p class="axis-title">LEVEL (dBFS)</p><canvas id="chart" role="img" aria-label="Live ten-band spectrum with session peak dots. Numerical results are listed below."></canvas>
-      <div class="graph-footer"><span>FREQUENCY (Hz)</span><span>32 Hz — 16 kHz</span></div>
-    </section>
-    <section class="panel stats" aria-labelledby="stats-heading">
-      <div class="panel-head"><div><p class="eyebrow">SESSION SUMMARY</p><h2 id="stats-heading">Band statistics</h2><p class="muted">Current, minimum, maximum and energy average for analyzed playback.</p></div><button id="export" class="button secondary" disabled>Export CSV</button></div>
-      <div class="table-wrap"><table><thead><tr><th scope="col">Frequency</th><th scope="col">Current</th><th scope="col">Peak</th><th scope="col">Minimum</th><th scope="col">Average</th></tr></thead><tbody id="bands"></tbody></table></div>
-      <div class="explanation"><strong>Reading the levels:</strong> dBFS measures the digital recording. Zero is full scale; negative values are quieter. These values are not EQ slider gains or headphone sound pressure. An overlapping mix cannot be separated into individual sources by band readings alone.</div>
-    </section>
-  </div>
-  <footer><span>FreqLab · private by design</span><span>Browser-native audio processing · No uploads · No AI</span></footer>
-</main>
-<script type="module" src="./src/main.js"></script>
-</body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FreqLab — a local, private ten-band audio spectrum analyzer." />
+    <meta name="theme-color" content="#0d101b" />
+    <title>FreqLab | Audio Spectrum Analyzer</title>
+    <script type="module" crossorigin src="./assets/index-Ciz-w8fL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D2rIl_Tn.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
