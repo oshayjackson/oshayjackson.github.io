@@ -32,3 +32,21 @@ body{overflow-x:clip}
   .firelight{right:-3%;top:35%;width:29%;height:25%}
   .embers{right:2%;top:34%;width:10%;height:18%}
 }
+main{max-width:1210px;padding-inline:clamp(15px,6vw,74px)}
+@media(max-width:720px){main{padding-inline:clamp(13px,4vw,25px)}}
+/* Feathered, moving pieces of the forest photograph make the subtle wind
+   believable. Lighting and fire particles are computed separately on canvas. */
+.canopy-sway,.fern-sway,.flame-sway,.forest-atmosphere{position:absolute;inset:0;pointer-events:none}
+.canopy-sway,.fern-sway,.flame-sway{background-image:inherit;background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+.canopy-sway{mask-image:radial-gradient(ellipse 32% 24% at 24% 11%,#000 0%,#000b 48%,transparent 78%);transform-origin:18% 0%;animation:canopy-drift 10.4s ease-in-out infinite alternate}
+.fern-sway{mask-image:radial-gradient(ellipse 27% 17% at 16% 49%,#000 0%,#0008 48%,transparent 82%);transform-origin:12% 59%;animation:fern-drift 8.7s ease-in-out infinite alternate}
+.flame-sway{mask-image:radial-gradient(ellipse 7% 16% at 92% 53%,#000 0%,#0009 42%,transparent 80%);transform-origin:92% 56%;animation:flame-drift 3.1s ease-in-out infinite alternate}
+.forest-atmosphere{width:100%;height:100%;mix-blend-mode:normal}
+@keyframes canopy-drift{0%{transform:rotate(-.16deg) translateX(-.2%)}55%{transform:rotate(.22deg) translateX(.22%)}100%{transform:rotate(-.04deg) translateX(.05%)}}
+@keyframes fern-drift{0%,100%{transform:skewX(-.20deg) scaleY(.998)}45%{transform:skewX(.30deg) scaleY(1.003)}}
+@keyframes flame-drift{0%,100%{transform:skewX(-.4deg) scaleY(.99);filter:brightness(.95)}34%{transform:skewX(.55deg) scaleY(1.018);filter:brightness(1.08)}72%{transform:skewX(-.14deg) scaleY(1.004);filter:brightness(1.02)}}
+@media(max-width:720px){
+ .canopy-sway{mask-image:radial-gradient(ellipse 40% 24% at 17% 11%,#000 0%,#000b 45%,transparent 82%);transform-origin:5% 0%}
+ .fern-sway{mask-image:radial-gradient(ellipse 45% 15% at 25% 47%,#000 0%,#0008 48%,transparent 82%)}
+ .flame-sway{mask-image:radial-gradient(ellipse 10% 12% at 94% 49%,#000 0%,#0009 42%,transparent 80%);transform-origin:94% 53%}
+}

@@ -1,16 +1,17 @@
-import {useLayoutEffect, useRef, type ReactNode} from 'react';
+import {useLayoutEffect, useRef, type ReactNode, type RefObject} from 'react';
+import {stepSpring,type TurnMotion} from './pageMotion';
 
-const STRIPS = 16;
-const TURN_MS = 980;
+const STRIPS = 20;
+const TURN_MS = 900;
 const smooth = (t:number) => t*t*(3-2*t);
-
 /**
- * Bends a sheet from its binding to its outer edge. A row of narrow, double-sided
- * surfaces share the same content and contiguous tangents. Integrating those
- * tangents keeps the paper connected while its free edge curls over the spine.
+ * A continuous sheet built from connected double-sided tangents. During a
+ * gesture the angle comes directly from the pointer. On release the sheet
+ * settles toward the committed spread or gently returns to its original side.
  */
-export function PageCurl({direction,compact,front,back,onFinish}:{
-  direction:1|-1;compact:boolean;front:ReactNode;back:ReactNode;onFinish:()=>void
+export function PageCurl({direction,compact,front,back,motion,onFinish}:{
+  direction:1|-1;compact:boolean;front:ReactNode;back:ReactNode;
+  motion:RefObject<TurnMotion>;onFinish:(complete:boolean)=>void
 }) {
   const root=useRef<HTMLDivElement>(null);
   const finish=useRef(onFinish);
@@ -20,19 +21,21 @@ export function PageCurl({direction,compact,front,back,onFinish}:{
     if(!stage)return;
     let frame=0, stopped=false;
     const strips=Array.from(stage.querySelectorAll<HTMLElement>('.curl-strip'));
+    const frontFaces=strips.map(node=>node.querySelector<HTMLElement>('.curl-front')!);
+    const backFaces=strips.map(node=>node.querySelector<HTMLElement>('.curl-back')!);
     const width=stage.clientWidth/(compact?1:2), stripWidth=width/STRIPS;
     const hinge=compact?(direction===1?0:width):width;
     stage.style.setProperty('--sheet-width',width+'px');
     stage.style.setProperty('--strip-width',stripWidth+'px');
     for(let i=0;i<STRIPS;i++){
       const fromLeft=direction===1?i:STRIPS-i-1;
-      const frontFace=strips[i].querySelector<HTMLElement>('.curl-front')!;
-      const backFace=strips[i].querySelector<HTMLElement>('.curl-back')!;
+      const frontFace=frontFaces[i];
+      const backFace=backFaces[i];
       frontFace.style.setProperty('--clip-x',(-fromLeft*stripWidth)+'px');
       backFace.style.setProperty('--clip-x',(-(STRIPS-1-fromLeft)*stripWidth)+'px');
     }
-    const draw=(progress:number)=>{
-      const p=smooth(progress), bend=1.52*Math.sin(Math.PI*p);
+    const draw=(p:number)=>{
+      const bend=1.52*Math.sin(Math.PI*p);
       let x=0,z=0;
       for(let i=0;i<STRIPS;i++){
         const fraction=(i+.5)/STRIPS;
@@ -41,22 +44,36 @@ export function PageCurl({direction,compact,front,back,onFinish}:{
         const node=strips[i];
         node.style.left=(hinge+x+dx/2-stripWidth/2)+'px';
         node.style.transform='translate3d(0,0,'+(z+dz/2)+'px) rotateY('+(-direction*theta)+'rad)';
-        node.style.setProperty('--sheet-shadow',String(.34*Math.pow(Math.sin(theta),1.45)));
+        node.style.setProperty('--sheet-shadow',String(.31*Math.pow(Math.sin(theta),1.45)));
+        frontFaces[i].style.visibility=theta<=Math.PI/2?'visible':'hidden';
+        backFaces[i].style.visibility=theta<=Math.PI/2?'hidden':'visible';
         x+=dx;z+=dz;
       }
+      stage.dataset.progress=p.toFixed(3);
     };
-    const start=performance.now();
+    const started=performance.now();
+    let last=started,lastDraw=-1;
     const tick=(now:number)=>{
       if(stopped)return;
-      const progress=Math.min(1,(now-start)/TURN_MS);
-      draw(progress);
-      if(progress<1)frame=requestAnimationFrame(tick);
-      else finish.current();
+      const m=motion.current;
+      if(m.mode==='auto'){
+        m.progress=smooth(Math.min(1,(now-started)/TURN_MS));
+        if(m.progress>=1){draw(1);finish.current(true);return;}
+      } else if(m.mode==='settle'){
+        // Critically damped spring. Limit integration step across a stalled frame.
+        const dt=Math.min(.032,(now-last)/1000);
+        const settled=stepSpring(m,dt);
+        if(settled){
+          draw(m.target);finish.current(m.target===1);return;
+        }
+      }
+      if(Math.abs(m.progress-lastDraw)>.0002){draw(m.progress);lastDraw=m.progress;}
+      last=now;frame=requestAnimationFrame(tick);
     };
-    draw(0);
+    draw(motion.current.progress);
     frame=requestAnimationFrame(tick);
     return()=>{stopped=true;cancelAnimationFrame(frame);};
-  },[compact,direction]);
+  },[compact,direction,motion]);
   return <div className="page-curl" ref={root} aria-hidden="true" inert>
     {Array.from({length:STRIPS},(_,i)=><div className="curl-strip" key={i}>
       <div className="curl-face curl-front"><div className="curl-print">{front}</div></div>
@@ -74,13 +91,30 @@ export function CoverTurn({closing,compact,cover,onFinish}:{
   useLayoutEffect(()=>{
     const element=root.current;
     if(!element)return;
-    const animation=element.animate(
-      compact ? [{transform:'rotateY(0deg)',opacity:1},{transform:'rotateY(-150deg)',opacity:0}] :
-      [{transform:'translateX(-50%) rotateY(0deg)',opacity:1},{transform:'translateX(0) rotateY(-72deg)',opacity:1,offset:.52},{transform:'translateX(0) rotateY(-180deg)',opacity:1}],
-      {duration:1100,easing:'cubic-bezier(.45,.03,.26,1)',fill:'forwards',direction:closing?'reverse':'normal'}
-    );
-    animation.onfinish=()=>finish.current();
-    return()=>{animation.onfinish=null;animation.cancel();};
+    const front=element.querySelector<HTMLElement>('.cover-turn-front')!;
+    const back=element.querySelector<HTMLElement>('.cover-turn-back')!;
+    const start=performance.now();
+    let frame=0,stopped=false;
+    const draw=(p:number)=>{
+      const angle=-180*p;
+      const translate=compact?0:-50*(1-Math.min(1,p/.48));
+      element.style.transform='translateX('+translate+'%) rotateY('+angle+'deg)';
+      // Explicitly choose the physical face. Some compositors flatten the
+      // nested cover artwork despite CSS backface-visibility.
+      front.style.visibility=p<.5?'visible':'hidden';
+      back.style.visibility=p<.5?'hidden':'visible';
+      element.style.opacity=String(p>.87?Math.max(0,1-(p-.87)/.13):1);
+    };
+    const tick=(now:number)=>{
+      if(stopped)return;
+      const time=Math.min(1,(now-start)/1000);
+      draw(closing?1-smooth(time):smooth(time));
+      if(time===1){finish.current();return;}
+      frame=requestAnimationFrame(tick);
+    };
+    draw(closing?1:0);
+    frame=requestAnimationFrame(tick);
+    return()=>{stopped=true;cancelAnimationFrame(frame);};
   },[closing,compact]);
   return <div ref={root} className="cover-turn" aria-hidden="true" inert>
     <div className="cover-turn-front">{cover}</div>
