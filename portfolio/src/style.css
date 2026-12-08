@@ -1,13 +1,34 @@
-:root{color-scheme:light;--background:#ece5d8;--ink:#263a30;--muted:#53635a;--gold:#ae9061}
+:root{color-scheme:dark;--ink:#33291e;--paper:#f4e8cc;--gold:#d7bc85;--linen:#f8ead1;font-family:'Times New Roman',Times,serif}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 10%,#f8f4e9 0%,transparent 55%),repeating-linear-gradient(90deg,#85735c06 0 1px,transparent 1px 7px),var(--background);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
-main,nav,footer{max-width:1100px;margin:auto;padding-inline:clamp(18px,6vw,70px)}
-nav{display:flex;align-items:center;justify-content:space-between;padding-top:22px;gap:10px}
+body{margin:0;background:#14251d;color:#f8ead1;font:16px/1.6 'Times New Roman',Times,serif;min-height:100vh}
+#root{position:relative;isolation:isolate;min-height:100vh}
+.forest-scene{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:#1c3026}
+.forest-photo{position:absolute;left:calc(50% - max(0px,67.5184vh - 38vw));top:50%;width:max(100vw,177.68vh);height:max(100vh,56.28vw);transform:translate(-50%,-50%);background:url('../public/forest-reading.webp') center center/100% 100% no-repeat}
+.forest-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,#10181015 0%,#09130c54 76%,#060d0a9e 100%),linear-gradient(180deg,#07130db3 0%,transparent 33%,transparent 71%,#09130dc2 100%)}
+.sun-haze{position:absolute;inset:0;background:radial-gradient(ellipse at 13% 4%,#ffe2a42c 0%,transparent 39%);mix-blend-mode:screen;animation:sun-breathe 17s ease-in-out infinite alternate}
+.firelight{position:absolute;right:-2%;top:30%;width:22%;height:43%;background:radial-gradient(ellipse,#ff9c3b38 0%,#f9a44a12 45%,transparent 70%);mix-blend-mode:screen;animation:firelight 4.8s ease-in-out infinite alternate}
+.embers{position:absolute;right:4%;top:30%;width:7%;height:24%;opacity:.72}
+.embers i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffd994;box-shadow:0 0 9px 1px #f69c43;left:calc(7% + var(--i)*7%);bottom:0;animation:ember calc(5s + var(--i)*.36s) linear infinite;animation-delay:calc(var(--i)*-.87s)}
+@keyframes sun-breathe{from{opacity:.44}to{opacity:.9}}
+@keyframes firelight{0%,100%{opacity:.5;transform:scale(.96)}28%{opacity:.85;transform:scale(1.03)}65%{opacity:.62;transform:scale(1.01)}}
+@keyframes ember{0%{opacity:0;transform:translate(0,0) scale(.9)}15%{opacity:.66}80%{opacity:.34}100%{opacity:0;transform:translate(calc(-22px + var(--i)*2px),-135px) scale(.35)}}
+.forest-scene.still *{animation-play-state:paused!important}
+main,nav,footer{max-width:1220px;margin:auto;padding-inline:clamp(16px,5vw,66px)}
+nav{display:flex;align-items:center;justify-content:space-between;padding-top:22px;gap:12px;color:#fff0d4;text-shadow:0 2px 8px #102017}
 a{color:inherit;text-decoration:none}
-a:focus-visible{outline:3px solid #316748;outline-offset:4px}
-.mark{font:700 1.45rem Georgia,serif;letter-spacing:-.05em;color:#294237}
-.mark span{color:#ae9061}
-.links{display:flex;gap:clamp(10px,2.5vw,24px);font-size:clamp(.72rem,2vw,.9rem);color:#3e5248;flex-wrap:wrap;justify-content:flex-end}
+a:focus-visible,button:focus-visible{outline:2px solid #e6c58d;outline-offset:4px}
+.mark{font:700 1.65rem 'Times New Roman',Times,serif;letter-spacing:-.07em;color:#f5e7c7}
+.mark span{color:#e3bd7f}
+.links{display:flex;gap:clamp(10px,2.8vw,30px);font-size:clamp(.83rem,2vw,1rem);color:#fff0d4;flex-wrap:wrap;justify-content:flex-end}
 .links a:hover{text-decoration:underline;text-underline-offset:5px}
-footer{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #b9ad98;color:var(--muted);padding-block:20px;font-size:.85rem}
-@media(max-width:450px){footer{font-size:.75rem}nav{padding-top:16px}}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #e6c58d44;color:#e4d5b6;padding-block:16px;font-size:.9rem;text-shadow:0 2px 6px #09160b}
+.ambience-control{font:inherit;min-height:44px;cursor:pointer;background:transparent;color:#f5e5c6;border:0;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){.forest-photo{transform:translate(-68%,-50%)}.forest-vignette{background:#07140b57}footer{font-size:.78rem}nav{padding-top:15px}}
+@media(prefers-reduced-motion:reduce){.forest-scene *{animation:none!important}}
+@media print{.forest-scene,nav,footer{display:none}body{background:white;color:black}}
+body{overflow-x:clip}
+@media(max-width:720px){
+  .forest-photo{left:50%;width:max(100vw,56.28vh);height:max(100vh,177.68vw);transform:translate(-54%,-50%);background-image:url('../public/forest-reading-mobile.webp')}
+  .firelight{right:-3%;top:35%;width:29%;height:25%}
+  .embers{right:2%;top:34%;width:10%;height:18%}
+}
