@@ -34,3 +34,24 @@ test('a stalled frame is clamped to prevent explosive movement',()=>{
   const m:TurnMotion={mode:'settle',progress:.6,target:1,velocity:0};
   stepSpring(m,5);assert.ok(m.progress>.6&&m.progress<1);
 });
+
+import {stepLeaf,jumpLeaf,spreadFor,sideFor} from '../src/pageMotion.ts';
+test('desktop spreads retain a consistent two-leaf book',()=>{
+  assert.equal(stepLeaf(0,1,false,12),1);
+  assert.equal(stepLeaf(1,1,false,12),3);
+  assert.equal(stepLeaf(3,-1,false,12),1);
+  assert.equal(stepLeaf(11,1,false,12),null);
+  assert.equal(stepLeaf(1,-1,false,12),0);
+});
+test('mobile turns one physical leaf at a time and starts on actual contents',()=>{
+  assert.equal(stepLeaf(0,1,true,12),2);
+  assert.equal(stepLeaf(2,-1,true,12),0);
+  assert.equal(stepLeaf(2,1,true,12),3);
+  assert.equal(stepLeaf(3,1,true,12),4);
+  assert.equal(stepLeaf(4,-1,true,12),3);
+  assert.equal(stepLeaf(12,1,true,12),null);
+  assert.equal(jumpLeaf(2,true),3);
+  assert.equal(spreadFor(4),2);
+  assert.equal(sideFor(3),'left');
+  assert.equal(sideFor(4),'right');
+});

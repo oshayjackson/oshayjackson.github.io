@@ -5,7 +5,7 @@ import {useEffect,useRef} from 'react';
  * Soft shafts, moving branch occlusion, buoyant flame wisps and sparks share
  * the same gentle wind. The image remains legible when animation is disabled.
  */
-export function ForestAtmosphere({still}:{still:boolean}){
+export function ForestAtmosphere({still,raised=false}:{still:boolean;raised?:boolean}){
   const canvas=useRef<HTMLCanvasElement>(null);
   useEffect(()=>{
     const canvasEl=canvas.current;
@@ -34,8 +34,8 @@ export function ForestAtmosphere({still}:{still:boolean}){
       ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,width,height);
       ctx.setTransform(width,0,0,height,0,0);
       const mobile=narrow.matches;
-      const origin=mobile?{x:.065,y:.016}:{x:.15,y:.015};
-      const fire=mobile?{x:.941,y:.527}:{x:.921,y:.565};
+      const origin=raised?(mobile?{x:.12,y:.018}:{x:.28,y:.01}):(mobile?{x:.065,y:.016}:{x:.15,y:.015});
+      const fire=raised?(mobile?{x:.92,y:.19}:{x:.93,y:.205}):(mobile?{x:.941,y:.527}:{x:.921,y:.565});
       const wind=Math.sin(t*.53)*.57+Math.sin(t*.29+1.5)*.43;
       // Tapered sun shafts, diffused through leaves and mist. The dark gaps
       // drift with the same wind, simulating canopy shadows crossing the light.
@@ -107,6 +107,6 @@ export function ForestAtmosphere({still}:{still:boolean}){
     query.addEventListener('change',refresh);document.addEventListener('visibilitychange',refresh);
     refresh();
     return()=>{stopped=true;cancelAnimationFrame(raf);resize.disconnect();query.removeEventListener('change',refresh);document.removeEventListener('visibilitychange',refresh);};
-  },[still]);
+  },[still,raised]);
   return <canvas className="forest-atmosphere" ref={canvas} aria-hidden="true"/>;
 }

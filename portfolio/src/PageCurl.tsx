@@ -9,9 +9,9 @@ const smooth = (t:number) => t*t*(3-2*t);
  * gesture the angle comes directly from the pointer. On release the sheet
  * settles toward the committed spread or gently returns to its original side.
  */
-export function PageCurl({direction,compact,front,back,motion,onFinish}:{
+export function PageCurl({direction,compact,front,back,motion,frontScroll=0,onFinish}:{
   direction:1|-1;compact:boolean;front:ReactNode;back:ReactNode;
-  motion:RefObject<TurnMotion>;onFinish:(complete:boolean)=>void
+  motion:RefObject<TurnMotion>;frontScroll?:number;onFinish:(complete:boolean)=>void
 }) {
   const root=useRef<HTMLDivElement>(null);
   const finish=useRef(onFinish);
@@ -32,6 +32,7 @@ export function PageCurl({direction,compact,front,back,motion,onFinish}:{
       const frontFace=frontFaces[i];
       const backFace=backFaces[i];
       frontFace.style.setProperty('--clip-x',(-fromLeft*stripWidth)+'px');
+      const printed=frontFace.querySelector<HTMLElement>('.leaf-content');if(printed)printed.scrollTop=frontScroll;
       backFace.style.setProperty('--clip-x',(-(STRIPS-1-fromLeft)*stripWidth)+'px');
     }
     const draw=(p:number)=>{
@@ -73,7 +74,7 @@ export function PageCurl({direction,compact,front,back,motion,onFinish}:{
     draw(motion.current.progress);
     frame=requestAnimationFrame(tick);
     return()=>{stopped=true;cancelAnimationFrame(frame);};
-  },[compact,direction,motion]);
+  },[compact,direction,motion,frontScroll]);
   return <div className="page-curl" ref={root} aria-hidden="true" inert>
     {Array.from({length:STRIPS},(_,i)=><div className="curl-strip" key={i}>
       <div className="curl-face curl-front"><div className="curl-print">{front}</div></div>

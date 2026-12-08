@@ -50,3 +50,17 @@ main{max-width:1210px;padding-inline:clamp(15px,6vw,74px)}
  .fern-sway{mask-image:radial-gradient(ellipse 45% 15% at 25% 47%,#000 0%,#0008 48%,transparent 82%)}
  .flame-sway{mask-image:radial-gradient(ellipse 10% 12% at 94% 49%,#000 0%,#0009 42%,transparent 80%);transform-origin:94% 53%}
 }
+/* The viewpoint changes when the book's cover is revealed; the book geometry
+   itself is constant. A matching higher-angle photograph grounds the book. */
+.reading-plate{position:absolute;inset:0;background:url('../public/forest-reading-overhead.webp') center 52%/cover no-repeat;opacity:0;transition:opacity 720ms ease-in-out;pointer-events:none}
+.camera-raised .reading-plate{opacity:1}
+.forest-photo{transition:opacity 720ms ease-in-out}
+.camera-raised .forest-photo{opacity:0}
+.reading-light{position:absolute;inset:0;background:radial-gradient(ellipse at 12% 12%,#ffe0a21b,transparent 50%);animation:sun-breathe 17s ease-in-out infinite alternate;mix-blend-mode:screen}
+.reading-flame{position:absolute;inset:0;background:radial-gradient(ellipse at 94% 25%,#ff9f3d30,transparent 20%);animation:firelight 4.8s ease-in-out infinite alternate;mix-blend-mode:screen}
+body{overflow:hidden;overscroll-behavior:none}
+@media(max-width:720px){.reading-plate{background-position:center 52%}}
+@media(prefers-reduced-motion:reduce){.reading-plate,.forest-photo{transition:none!important}}
+.reading-plate{inset:auto;left:calc(50% - max(0px,67.5184vh - 38vw));top:50%;width:max(100vw,177.68vh);height:max(100vh,56.28vw);transform:translate(-50%,-50%);background-position:center;background-size:100% 100%}
+.reading-sway{position:absolute;inset:0;background-image:inherit;background-position:center;background-size:100% 100%;mask-image:radial-gradient(ellipse 28% 20% at 12% 9%,#000 0%,#0008 45%,transparent 82%);transform-origin:14% 0%;animation:canopy-drift 10.4s ease-in-out infinite alternate;pointer-events:none}
+@media(max-width:720px){.reading-plate{left:50%;width:max(100vw,56.28vh);height:max(100vh,177.68vw);transform:translate(-53%,-50%);background-image:url('../public/forest-reading-overhead-mobile.webp')}}

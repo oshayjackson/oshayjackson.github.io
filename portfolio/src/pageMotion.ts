@@ -28,3 +28,18 @@ export function stepSpring(m:TurnMotion,dt:number) {
   }
   return false;
 }
+
+/** Each number represents the same physical leaf on desktop and mobile. */
+export const spreadFor=(leaf:number)=>Math.ceil(leaf/2);
+export const sideFor=(leaf:number):'left'|'right'=>leaf%2===0?'right':'left';
+export const jumpLeaf=(spread:number,compact:boolean)=>spread<=0?0:spread===1&&compact?2:spread*2-1;
+export function stepLeaf(leaf:number,direction:1|-1,compact:boolean,maxLeaf:number):number|null {
+  if(leaf===0)return direction===1?jumpLeaf(1,compact):null;
+  if(compact){
+    if(leaf===2&&direction===-1)return 0; // start on the actual contents list
+    const next=leaf+direction;
+    return next>=0&&next<=maxLeaf?next:null;
+  }
+  const spread=spreadFor(leaf)+direction;
+  return spread>=0&&spread<=spreadFor(maxLeaf)?jumpLeaf(spread,false):null;
+}

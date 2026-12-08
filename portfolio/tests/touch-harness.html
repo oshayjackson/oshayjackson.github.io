@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Native touch test fixture</title><style>
+body{background:#171715;color:#eee;font:15px system-ui;display:flex;gap:28px;justify-content:center;padding:12px;margin:0}
+iframe{width:390px;height:844px;border-radius:16px;border:1px solid #bbb}
+section{width:250px;display:flex;flex-direction:column;align-items:stretch;gap:9px}button{padding:10px;font:inherit}pre{white-space:pre-wrap}
+</style></head><body><iframe title="Phone preview" src="./index.html"></iframe><section>
+<h2>Native touch events</h2>
+<button id="down">Swipe down</button><button id="openswipe">Swipe left to open</button><button id="peek">Hold a short curl</button><button id="cancel">Return curl / release</button><button id="hold">Hold a long curl</button><button id="commit">Release long curl</button><button id="back">Swipe right</button><button id="cancel-event">Cancel active touch</button><pre id="result">Test actions are sent as TouchEvent, not PointerEvent.</pre>
+</section><script>
+const frame=document.querySelector('iframe');let live=null,x=0,y=0,seq=0;
+function event(type,px,py){
+ const w=frame.contentWindow,d=frame.contentDocument;
+ if(type==='touchstart'){live={target:d.querySelector('.career-book'),id:++seq};}
+ const touch=new w.Touch({identifier:live.id,target:live.target,clientX:px,clientY:py,pageX:px,pageY:py,screenX:px,screenY:py,radiusX:5,radiusY:5});
+ const ending=type==='touchend'||type==='touchcancel';
+ const e=new w.TouchEvent(type,{bubbles:true,cancelable:true,touches:ending?[]:[touch],targetTouches:ending?[]:[touch],changedTouches:[touch]});
+ live.target.dispatchEvent(e);x=px;y=py;
+ document.querySelector('#result').textContent=type+'; prevented: '+e.defaultPrevented+'; leaf: '+d.querySelector('.career-book').dataset.leaf+'; camera: '+d.querySelector('.career-book').dataset.camera;
+ if(ending)live=null;
+}
+function swipe(x1,y1,x2,y2){event('touchstart',x1,y1);event('touchmove',x2,y2);event('touchend',x2,y2);}
+document.querySelector('#down').onclick=()=>swipe(195,270,195,410);
+document.querySelector('#openswipe').onclick=()=>swipe(315,320,45,320);
+document.querySelector('#peek').onclick=()=>{event('touchstart',310,375);event('touchmove',281,375);};
+document.querySelector('#cancel').onclick=()=>{if(live){event('touchmove',310,375);event('touchend',310,375);}};
+document.querySelector('#hold').onclick=()=>{event('touchstart',315,375);event('touchmove',115,375);};
+document.querySelector('#commit').onclick=()=>{if(live)event('touchend',x,y);};
+document.querySelector('#back').onclick=()=>swipe(45,375,320,375);
+document.querySelector('#cancel-event').onclick=()=>{if(live)event('touchcancel',x,y)};
+</script></body></html>
