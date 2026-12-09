@@ -1,4 +1,40 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#14251d"><meta name="description" content="Oshay Jackson — software engineering, program management, and operations."><title>Oshay Jackson | Portfolio in Chapters</title>  <script type="module" crossorigin src="./assets/index-B88TNZUF.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-nPUq9Xhm.css">
-</head><body><div id="root"></div><noscript><main><h1>Oshay Jackson</h1><p>Software development engineer and Marine Corps veteran.</p><p><a href="./freqlab/">FreqLab</a> · <a href="https://github.com/oshayjackson">GitHub</a> · <a href="https://www.linkedin.com/in/oshayjackson">LinkedIn</a></p></main></noscript></body></html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#090d1c"><meta name="description" content="Explore Oshay Jackson's experience, projects and ideas in an interactive presentation.">
+ <title>Oshay Jackson | A Life in Motion</title>
+ <link rel="stylesheet" href="./deck/deck.css?v=1">
+</head>
+<body>
+ <div class="ambient" aria-hidden="true"><div class="ambient-layer active"></div><div class="ambient-layer"></div><div class="ambient-grain"></div><div class="ambient-shade"></div></div>
+ <main class="experience" aria-label="Oshay Jackson interactive portfolio">
+  <header class="topbar">
+   <button class="brand" type="button" id="brand" aria-label="Back to introduction"><span class="mark">OJ</span><span class="brand-label">Oshay Jackson<span>PORTFOLIO</span></span></button>
+   <details class="chapter-picker" id="chapterPicker"><summary><span>Explore</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="chapter-list" id="chapterList"></div></details>
+  </header>
+  <section class="deck" id="deck" aria-label="Portfolio slides" aria-roledescription="carousel">
+   <div class="card-shadow card-shadow-2" aria-hidden="true"></div><div class="card-shadow card-shadow-1" aria-hidden="true"></div>
+   <div class="deck-track" id="deckTrack"></div>
+  </section>
+  <footer class="controls">
+   <button type="button" id="prev" class="nav-button" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <div class="nav-center"><div id="slideCaption" class="slide-caption"></div><div class="pagination" id="pagination" aria-label="Go to slide"></div></div>
+   <button type="button" id="next" class="nav-button next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </footer>
+  <span class="sr-only" id="announce" aria-live="polite"></span>
+ </main>
+ <dialog id="demoDialog" aria-labelledby="demoTitle"><div class="dialog-heading"><div><span>LIVE PROJECT</span><h2 id="demoTitle">FreqLab</h2></div><button id="closeDemo" type="button">Close</button></div><iframe id="demoFrame" title="Live FreqLab audio analyzer" allow="fullscreen"></iframe></dialog>
+ <dialog id="diagramDialog" aria-labelledby="diagramTitle" class="diagram-dialog">
+  <header class="dialog-heading"><div><span>ANIMATED PROJECT DIAGRAM</span><h2 id="diagramTitle">Architecture</h2></div><button id="closeDiagram" type="button">Close</button></header>
+  <div class="diagram-toolbar"><div class="zoom-controls"><button type="button" id="zoomOut" aria-label="Zoom out">−</button><button type="button" id="zoomFit">Fit</button><button type="button" id="zoomIn" aria-label="Zoom in">+</button></div><button type="button" id="zoomActual">Full size</button><span id="zoomStatus" aria-live="polite">Fit</span></div>
+  <div class="diagram-viewport" id="diagramViewport" role="region" tabindex="0" aria-label="Scrollable animated diagram"><img id="diagramFull" alt=""></div>
+ </dialog>
+ <dialog id="caseDialog" aria-labelledby="caseDialogTitle" class="case-dialog">
+  <header class="dialog-heading"><div><span>APPLIED AI LAB</span><h2 id="caseDialogTitle">Case studies</h2></div><button id="closeCase" type="button">Close</button></header>
+  <div class="case-reader-tabs" id="caseTabs" role="group" aria-label="Choose case study"></div>
+  <div class="case-reader-body" id="caseBody" tabindex="0"></div>
+ </dialog>
+ <script type="module" src="./deck/deck.js?v=1"></script>
+</body>
+</html>

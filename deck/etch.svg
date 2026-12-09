@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="690" viewBox="0 0 760 690" fill="none">
+ <defs><linearGradient id="fade" x1="60" y1="100" x2="760" y2="690" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#dfe8ff" stop-opacity=".34"/><stop offset="1" stop-color="#dfe8ff" stop-opacity=".88"/></linearGradient></defs>
+ <!-- Original engraved contour lines, arranged on a single flowing curve. -->
+ <g stroke="url(#fade)" stroke-width=".85">
+  <path d="M850 10C580 6 445 162 512 323s-91 212-322 300"/>
+  <path d="M850 30C600 22 462 168 528 326s-91 219-320 313"/>
+  <path d="M850 49C617 40 478 177 544 329s-90 226-318 325"/>
+  <path d="M850 68C635 57 494 184 560 333s-89 232-316 339"/>
+  <path d="M850 87C653 75 510 191 576 336s-88 240-315 352"/>
+  <path d="M850 106C671 93 526 198 592 340s-85 247-313 365"/>
+  <path d="M850 125C689 110 542 205 608 343s-82 254-311 378"/>
+  <path d="M850 144C707 128 558 212 624 347s-79 260-309 391"/>
+  <path d="M850 163C725 145 574 219 640 350s-76 268-307 403"/>
+  <path d="M850 182C743 162 590 226 656 354s-73 275-305 416"/>
+  <path d="M850 201C760 179 606 233 672 357s-70 282-303 429"/>
+  <path d="M850 220C779 197 622 240 688 361s-67 289-301 442"/>
+  <path d="M850 239C797 214 638 247 704 364s-64 296-299 455"/>
+  <path d="M850 258C815 232 654 254 720 368s-61 303-297 468"/>
+ </g>
+</svg>
